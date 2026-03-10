@@ -1,0 +1,39 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  /* Daftarin warna di sini */
+  --color-ink: #111111;
+  --color-orange: #e85d04;
+  --color-cream: #f4f1ea;
+  --color-bg: #f4f1ea;
+  --color-mid: #9ca3af;
+  --color-faint: #d1d5db;
+  --color-yellow: #eab308;
+
+  /* Daftarin font di sini */
+  --font-bebas: "Bebas Neue", sans-serif;
+  --font-barlow: "Barlow", sans-serif;
+  --font-mono-custom: "Space Mono", monospace;
+}
+
+/* Kalau kamu punya kodingan CSS asli bawaan kamu, taruh di bawah sini */
+/* TAMBAHKAN INI DI PALING BAWAH INDEX.CSS */
+
+.ticker-track {
+  animation: ticker 25s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused; /* Biar kalau di-hover mouse, dia berhenti */
+}
+
+@keyframes ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
