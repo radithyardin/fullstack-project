@@ -37,7 +37,7 @@ export default function App() {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem("user");
+    localStorage.removeItem("user"); 
     setUser(null);
     setActivePage("beranda");
   };

@@ -26,6 +26,7 @@ if (!$data) {
 }
 
 // 4. BERSIHKAN INPUT UNTUK MENCEGAH ERROR SQL (Sanitasi)
+/** @var mysqli $conn */ //
 $email = $conn->real_escape_string($data['email']);
 $password = $conn->real_escape_string($data['password']); // Tetap amankan string-nya
 

@@ -17,7 +17,7 @@ export default function ModalUpdateLaporan({ laporan, onClose }) {
     setIsSaving(true);
     try {
       // Pastikan URL API ini sesuai dengan backend kamu
-      const response = await fetch("http://localhost/deskflow_new/backend/api/api_update_laporan.php", {
+      const response = await fetch("http://localhost/deskflow/backend/api/api_update_laporan.php", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

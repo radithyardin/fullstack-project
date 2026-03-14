@@ -21,11 +21,11 @@ if (!$data) {
 
 // Ambil data sesuai nama field di React dan kolom di Database
 $id_user   = $data['id_user'];
-$fasilitas = $conn->real_escape_string($data['fasilitas'] ?? ''); 
-$keluhan   = $conn->real_escape_string($data['keluhan'] ?? '');   
+$fasilitas = $conn->real_escape_string($data['fasilitas'] ?? '');
+$keluhan   = $conn->real_escape_string($data['keluhan'] ?? '');
 $lokasi    = $conn->real_escape_string($data['lokasi'] ?? ''); // <--- INI TAMBAHANNYA
-$urgensi   = $data['urgensi'] ?? 'NORMAL'; 
-$foto1     = $data['foto1'] ?? '';   
+$urgensi   = $data['urgensi'] ?? 'NORMAL';
+$foto1     = $data['foto1'] ?? '';
 $foto2     = $data['foto2'] ?? '';
 $foto3     = $data['foto3'] ?? '';
 

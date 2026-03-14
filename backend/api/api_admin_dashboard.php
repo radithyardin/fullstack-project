@@ -21,8 +21,11 @@ $response = [
 
 // 1. MENGAMBIL STATISTIK
 $res_user = $conn->query("SELECT COUNT(*) as jml FROM users");
+
+/** @var mysqli_result $res_user */
 if ($res_user) $response['stats']['pengguna'] = (int)$res_user->fetch_assoc()['jml'];
 
+/** @var mysqli $conn */ //
 $response['stats']['total'] = (int)$conn->query("SELECT COUNT(*) as jml FROM laporan")->fetch_assoc()['jml'];
 $response['stats']['baru'] = (int)$conn->query("SELECT COUNT(*) as jml FROM laporan WHERE status='masuk'")->fetch_assoc()['jml'];
 $response['stats']['diproses'] = (int)$conn->query("SELECT COUNT(*) as jml FROM laporan WHERE status='proses'")->fetch_assoc()['jml'];
@@ -36,6 +39,7 @@ $sql = "SELECT l.*, u.nama_lengkap
 
 $result = $conn->query($sql);
 
+/** @var mysqli_result $result */
 if ($result && $result->num_rows > 0) {
     while ($row = $result->fetch_assoc()) {
         $response['laporan'][] = [
@@ -46,7 +50,7 @@ if ($result && $result->num_rows > 0) {
             "fasilitas"    => $row['fasilitas'],
             "keluhan"      => $row['keluhan'],
             // INI DIA TAMBAHANNYA: Mengirim data lokasi ke React
-            "lokasi"       => $row['lokasi'] ?? '', 
+            "lokasi"       => $row['lokasi'] ?? '',
             "urgensi"      => $row['urgensi'],
             "status"       => $row['status'],
             "tgl_lapor"    => $row['tgl_lapor'],
@@ -59,4 +63,5 @@ if ($result && $result->num_rows > 0) {
 }
 
 echo json_encode($response);
+/** @var mysqli $conn */ //
 $conn->close();

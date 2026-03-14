@@ -1,43 +1,36 @@
 <?php
-// Izinkan React (yang jalan di port 5173) buat ngambil data dari PHP (CORS)
 header("Access-Control-Allow-Origin: *");
-header("Access-Control-Allow-Methods: GET");
-header("Access-Control-Allow-Headers: Content-Type");
 header("Content-Type: application/json; charset=UTF-8");
 
-// Konfigurasi Database
-$servername = "localhost";
-$username = "root"; // Default XAMPP
-$password = "";     // Default XAMPP biasanya kosong
-$dbname = "deskflow_db"; // 👈 UBAH INI SESUAI NAMA DATABASE KAMU
+require_once '../config/koneksi.php';
 
-// Bikin Koneksi
-$conn = new mysqli($servername, $username, $password, $dbname);
-
-// Cek Koneksi
-if ($conn->connect_error) {
-    echo json_encode([
-        "status" => "error",
-        "message" => "Koneksi gagal: " . $conn->connect_error
-    ]);
-    exit();
-}
-
-// Ambil data dari tabel
-$sql = "SELECT initial, name, role, bio, contact FROM tim_sarpras";
+$sql = "SELECT * FROM tim_sarpras";
 $result = $conn->query($sql);
 
 $data = [];
-if ($result->num_rows > 0) {
+$base_url = "http://localhost/deskflow/backend/uploads/tim/";
+
+/** @var mysqli_result $result */
+if ($result && $result->num_rows > 0) {
     while ($row = $result->fetch_assoc()) {
+        if (!empty($row['foto'])) {
+            $row['foto'] = $base_url . $row['foto'];
+        }
+        // 👇 Tambahkan bagian ini untuk foto kedua
+        if (!empty($row['foto_hover'])) {
+            $row['foto_hover'] = $base_url . $row['foto_hover'];
+        }
+
         $data[] = $row;
     }
 }
 
-// Kirim data ke React dalam format JSON
+
+
 echo json_encode([
     "status" => "sukses",
     "data" => $data
 ]);
 
+/** @var mysqli $conn */ //
 $conn->close();

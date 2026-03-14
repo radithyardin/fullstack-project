@@ -23,7 +23,8 @@ $mapping = [
     'Perpustakaan' => ['icon' => '📚', 'desc' => 'Area literasi dan peminjaman buku.'],
     'Kantin' => ['icon' => '🍲', 'desc' => 'Area makan dan istirahat siswa.']
 ];
-
+/** @var mysqli $conn */ //
+/** @var mysqli_result $result */
 if ($result && $result->num_rows > 0) {
     while ($row = $result->fetch_assoc()) {
         $nama = $row['fasilitas'];

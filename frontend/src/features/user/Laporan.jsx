@@ -89,7 +89,7 @@ export default function Laporan({ user, onNavigate }) {
 
     try {
       const response = await fetch(
-        "http://localhost/deskflow_new/backend/api/api_tambah_laporan.php",
+        "http://localhost/deskflow/backend/api/api_tambah_laporan.php",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -117,146 +117,159 @@ export default function Laporan({ user, onNavigate }) {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  return (
-    <div className="grid grid-cols-1 md:grid-cols-2 min-h-screen bg-[#f4f4f0]">
-      {/* KIRI - INFO USER */}
-      <div className="p-16 flex flex-col justify-center border-r-4 border-black">
-        <h1 className="font-bebas text-8xl leading-none mb-6 text-black">
+ return (
+    // BACKGROUND UTAMA: Pakai warna cream biar teks kiri menyatu
+    <div className="flex flex-col lg:flex-row min-h-screen bg-[#f5f2eb] p-8 lg:p-16 items-center justify-center gap-12">
+      
+      {/* BAGIAN KIRI - INFO USER (Menyatu dengan background) */}
+      <div className="lg:w-[45%] w-full flex flex-col justify-center lg:pl-10">
+        <h1 className="font-bebas text-6xl xl:text-7xl leading-[0.9] text-black mb-6 uppercase">
           UNGGAH
           <br />
           BUKTI
           <br />
           KERUSAKAN.
         </h1>
-        <p className="text-sm text-gray-600 max-w-sm mb-8">
+        <p className="font-mono text-sm text-gray-700 leading-relaxed mb-8 max-w-sm">
           Sistem keamanan diaktifkan. Setiap laporan wajib menyertakan 3 foto
           valid dari lokasi kejadian.
         </p>
 
-        <div className="p-4 border-2 border-orange bg-orange/10 inline-block w-max">
+        <div className="p-3 border-2 border-orange bg-orange/10 inline-block w-max">
           <span className="text-[10px] uppercase font-bold text-orange tracking-widest">
             PELAPOR AKTIF:
           </span>
-          <div className="font-mono text-sm font-bold text-black uppercase">
+          <div className="font-bebas text-2xl text-black uppercase mt-1">
             {user?.nama || "Unknown"} (ID: {user?.id || "?"})
           </div>
         </div>
       </div>
 
-      {/* KANAN - FORM */}
-      <div className="p-16 bg-[#0a0a0a] text-white flex flex-col justify-center overflow-y-auto">
-        <form onSubmit={handleSubmit} className="space-y-5">
-          <div className="grid grid-cols-2 gap-4">
-            <input
-              name="kelas"
-              placeholder="Kelas"
-              onChange={handleChange}
-              required
-              className="bg-transparent border border-gray-800 p-4 outline-none focus:border-orange w-full"
-            />
-            <select
-              name="jabatan"
-              onChange={handleChange}
-              className="bg-[#121212] border border-gray-800 p-4 outline-none w-full"
-            >
-              <option value="Guru">Guru</option>
-              <option value="Siswa">Siswa</option>
-            </select>
-          </div>
-
-          <input
-            name="lokasi"
-            placeholder="Lokasi Fasilitas"
-            onChange={handleChange}
-            required
-            className="bg-transparent border border-gray-800 p-4 w-full outline-none focus:border-orange"
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <input
-              name="fasilitas" // ✅ Diperbaiki dari "jenis"
-              placeholder="Nama Barang"
-              onChange={handleChange}
-              required
-              className="bg-transparent border border-gray-800 p-4 w-full outline-none focus:border-orange"
-            />
-            <select
-              name="urgensi"
-              onChange={handleChange}
-              value={formData.urgensi}
-              className="bg-[#121212] border border-gray-800 p-4 w-full outline-none focus:border-orange text-orange font-bold"
-            >
-              <option value="NORMAL">URGENSI: NORMAL</option>
-              <option value="SEDANG">URGENSI: SEDANG</option>
-              <option value="TINGGI">URGENSI: TINGGI</option>
-              <option value="DARURAT">URGENSI: DARURAT</option>
-            </select>
-          </div>
-
-          <textarea
-            name="keluhan" // ✅ Diperbaiki dari "deskripsi"
-            placeholder="Detail kerusakan..."
-            onChange={handleChange}
-            required
-            className="bg-transparent border border-gray-800 p-4 w-full h-24 outline-none focus:border-orange"
-          />
-
-          {/* FOTO SECTION */}
-          <div className="space-y-3">
-            <label className="text-[10px] text-orange tracking-widest font-bold uppercase block">
-              Bukti Foto (Wajib 3):
-            </label>
-            <div className="grid grid-cols-3 gap-3">
-              {[0, 1, 2].map((i) => (
-                <div
-                  key={i}
-                  className="relative border-2 border-dashed border-gray-800 h-28 bg-[#121212] flex items-center justify-center group hover:border-orange transition-all overflow-hidden"
-                >
-                  {fotos[i] ? (
-                    <>
-                      <img
-                        src={fotos[i]}
-                        className="w-full h-full object-cover"
-                        alt="preview"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => {
-                          let n = [...fotos];
-                          n[i] = null;
-                          setFotos(n);
-                        }}
-                        className="absolute top-1 right-1 bg-red-600 text-white text-[8px] px-1 font-bold"
-                      >
-                        HAPUS
-                      </button>
-                    </>
-                  ) : (
-                    <div className="flex flex-col items-center">
-                      <span className="text-2xl text-gray-700 group-hover:text-orange">
-                        +
-                      </span>
-                      <input
-                        type="file"
-                        accept="image/*"
-                        onChange={(e) => handleFileChange(i, e)}
-                        className="opacity-0 absolute inset-0 cursor-pointer z-10"
-                      />
-                    </div>
-                  )}
-                </div>
-              ))}
+      {/* BAGIAN KANAN - FORM (Ini yang dibikin jadi CARD) */}
+      <div className="lg:w-[55%] w-full flex justify-center lg:justify-start">
+        
+        {/* KOTAK CARD FORM - Dengan border hitam & shadow orange solid */}
+        <div className="bg-[#0a0a0a] text-white p-8 lg:p-10 border-2 border-black shadow-[15px_15px_0px_#e65100] w-full max-w-lg">
+          
+          <form onSubmit={handleSubmit} className="space-y-4">
+            
+            <div className="grid grid-cols-2 gap-3">
+              <input
+                name="kelas"
+                placeholder="Kelas"
+                onChange={handleChange}
+                required
+                className="bg-transparent border border-gray-800 p-3 text-sm outline-none focus:border-orange w-full transition-colors"
+              />
+              <select
+                name="jabatan"
+                onChange={handleChange}
+                className="bg-[#121212] border border-gray-800 p-3 text-sm outline-none w-full focus:border-orange transition-colors"
+              >
+                <option value="Guru">Guru</option>
+                <option value="Siswa">Siswa</option>
+              </select>
             </div>
-          </div>
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full bg-white text-black py-4 font-bold hover:bg-orange hover:text-white transition-all uppercase tracking-widest disabled:bg-gray-600"
-          >
-            {isSubmitting ? "SEDANG MENGIRIM..." : "◼ KIRIM LAPORAN SEKARANG"}
-          </button>
-        </form>
+            <input
+              name="lokasi"
+              placeholder="Lokasi Fasilitas"
+              onChange={handleChange}
+              required
+              className="bg-transparent border border-gray-800 p-3 text-sm w-full outline-none focus:border-orange transition-colors"
+            />
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <input
+                name="fasilitas"
+                placeholder="Nama Barang"
+                onChange={handleChange}
+                required
+                className="bg-transparent border border-gray-800 p-3 text-sm w-full outline-none focus:border-orange transition-colors"
+              />
+              <select
+                name="urgensi"
+                onChange={handleChange}
+                value={formData.urgensi}
+                className="bg-[#121212] border border-gray-800 p-3 text-sm w-full outline-none focus:border-orange text-orange font-bold transition-colors"
+              >
+                <option value="NORMAL">URGENSI: NORMAL</option>
+                <option value="SEDANG">URGENSI: SEDANG</option>
+                <option value="TINGGI">URGENSI: TINGGI</option>
+                <option value="DARURAT">URGENSI: DARURAT</option>
+              </select>
+            </div>
+
+            <textarea
+              name="keluhan"
+              placeholder="Detail kerusakan..."
+              onChange={handleChange}
+              required
+              className="bg-transparent border border-gray-800 p-3 text-sm w-full h-20 outline-none focus:border-orange resize-none transition-colors"
+            />
+
+            {/* FOTO SECTION */}
+            <div className="space-y-2">
+              <label className="text-[9px] text-orange tracking-widest font-bold uppercase block">
+                Bukti Foto (Wajib 3):
+              </label>
+              <div className="grid grid-cols-3 gap-2">
+                {[0, 1, 2].map((i) => (
+                  <div
+                    key={i}
+                    className="relative border-2 border-dashed border-gray-800 h-24 bg-[#121212] flex items-center justify-center group hover:border-orange transition-all overflow-hidden cursor-pointer"
+                  >
+                    {fotos[i] ? (
+                      <>
+                        <img
+                          src={fotos[i]}
+                          className="w-full h-full object-cover"
+                          alt="preview"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            let n = [...fotos];
+                            n[i] = null;
+                            setFotos(n);
+                          }}
+                          className="absolute top-1 right-1 bg-red-600 text-white text-[8px] px-1 font-bold z-20 hover:bg-red-700"
+                        >
+                          HAPUS
+                        </button>
+                      </>
+                    ) : (
+                      <div className="flex flex-col items-center pointer-events-none">
+                        <span className="text-xl text-gray-700 group-hover:text-orange transition-colors">
+                          +
+                        </span>
+                      </div>
+                    )}
+                    
+                    {!fotos[i] && (
+                       <input
+                         type="file"
+                         accept="image/*"
+                         onChange={(e) => handleFileChange(i, e)}
+                         className="opacity-0 absolute inset-0 cursor-pointer z-10"
+                       />
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              // Tombol disesuaikan warnanya jadi background orange sesuai referensi gambar
+              className="w-full bg-[#e65100] text-white py-3 mt-4 text-sm font-bold hover:bg-white hover:text-black border-2 border-transparent hover:border-black transition-all uppercase tracking-widest disabled:bg-gray-600 disabled:text-gray-400"
+            >
+              {isSubmitting ? "SEDANG MENGIRIM..." : "◼ KIRIM LAPORAN SEKARANG"}
+            </button>
+          </form>
+
+        </div>
       </div>
     </div>
   );

@@ -12,7 +12,7 @@ export default function Pengguna() {
     setErrorMsg(null);
     try {
       const response = await fetch(
-        "http://localhost/deskflow_new/backend/api/api_pengguna.php",
+        "http://localhost/deskflow/backend/api/api_pengguna.php",
       );
 
       if (!response.ok) {
@@ -105,7 +105,7 @@ export default function Pengguna() {
         <div className="bg-red-600 text-white p-4 mb-10 font-bold text-xs border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] uppercase">
           [!] SYSTEM_ERROR: {errorMsg} <br />
           <span className="opacity-70 italic text-[10px]">
-            Pastikan file 'api_pengguna.php' ada di htdocs/deskflow_new/backend/
+            Pastikan file 'api_pengguna.php' ada di htdocs/deskflow/backend/
           </span>
         </div>
       )}

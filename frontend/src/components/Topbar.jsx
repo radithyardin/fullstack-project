@@ -20,7 +20,7 @@ export default function Topbar({ activePage, onNavigate, user, onLogout }) {
 
       try {
         const response = await fetch(
-          `http://localhost/deskflow_new/backend/api/api_get_notif_count.php?id_user=${user.id_user}`,
+          `http://localhost/deskflow/backend/api/api_get_notif_count.php?id_user=${user.id_user}`,
         );
         const data = await response.json();
         if (data.success) {

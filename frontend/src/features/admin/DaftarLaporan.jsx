@@ -41,7 +41,7 @@ export default function DaftarLaporan({ dataLaporan = [], loading }) {
       return;
     try {
       const response = await fetch(
-        "http://localhost/deskflow_new/backend/api/api_hapus_laporan.php",
+        "http://localhost/deskflow/backend/api/api_hapus_laporan.php",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

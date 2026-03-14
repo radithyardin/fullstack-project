@@ -24,6 +24,7 @@ if (!isset($data['id_user']) || empty($data['id_user'])) {
     echo json_encode(["status" => "error", "pesan" => "ID User kosong. Cek proses Login!"]);
     exit();
 }
+/** @var mysqli $conn */ //
 
 $id_user = $conn->real_escape_string($data['id_user']);
 

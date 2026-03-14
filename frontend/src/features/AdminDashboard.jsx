@@ -22,7 +22,7 @@ export default function AdminDashboard({ onLogout, user }) {
   useEffect(() => {
     // 1. Bungkus proses fetch ke dalam satu fungsi agar bisa dipanggil berulang
     const fetchData = () => {
-      fetch("http://localhost/deskflow_new/backend/api/api_admin_dashboard.php")
+      fetch("http://localhost/deskflow/backend/api/api_admin_dashboard.php")
         .then((res) => res.json())
         .then((data) => {
           if (data.status === "sukses") {

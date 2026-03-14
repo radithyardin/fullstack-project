@@ -60,7 +60,7 @@ export default function Beranda({ onNavigate }) {
 
   // Ambil data dari API Fasilitas
   useEffect(() => {
-    fetch("http://localhost/deskflow_new/backend/api/api_fasilitas.php")
+    fetch("http://localhost/deskflow/backend/api/api_fasilitas.php")
       .then((res) => res.json())
       .then((data) => {
         // Pastikan data adalah array sebelum di-set

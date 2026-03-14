@@ -27,6 +27,7 @@ if (isset($data->id_laporan) && isset($data->status)) {
     $stmt = $conn->prepare($query);
 
     if ($stmt) {
+        /** @var mysqli_stmt $stmt */ //
         $stmt->bind_param("ssi", $status, $keterangan, $id_laporan);
 
         if ($stmt->execute()) {
@@ -40,6 +41,7 @@ if (isset($data->id_laporan) && isset($data->status)) {
                 $query_notif = "INSERT INTO notifikasi (id_user, pesan, is_read) VALUES (?, ?, 0)";
                 $stmt_notif = $conn->prepare($query_notif);
 
+                /** @var mysqli_stmt $stmt_notif */ //
                 if ($stmt_notif) {
                     $stmt_notif->bind_param("is", $id_user, $pesan_notif);
                     $stmt_notif->execute();
@@ -53,15 +55,18 @@ if (isset($data->id_laporan) && isset($data->status)) {
                 "debug_id_user" => $id_user // Untuk mengecek apakah ID User masuk atau tidak
             ]);
         } else {
+            /** @var mysqli_stmt $stmt */ //
             echo json_encode(["success" => false, "message" => "Gagal update: " . $stmt->error]);
         }
         $stmt->close();
     } else {
+        /** @var mysqli $conn */ //
         echo json_encode(["success" => false, "message" => "Gagal prepare: " . $conn->error]);
     }
 } else {
     echo json_encode(["success" => false, "message" => "Data tidak lengkap dari React"]);
 }
 
+/** @var mysqli $conn */ //
 $conn->close();
 ?>

@@ -27,7 +27,7 @@ export default function Status({ user, onNavigate }) {
 
       try {
         const response = await fetch(
-          "http://localhost/deskflow_new/backend/api/api_status.php",
+          "http://localhost/deskflow/backend/api/api_status.php",
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },

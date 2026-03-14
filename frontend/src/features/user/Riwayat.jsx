@@ -14,7 +14,7 @@ export default function Riwayat({ onNavigate }) {
     if (!userData || !userData.id) return;
 
     // PASTIKAN URL INI SESUAI DENGAN FOLDER XAMPP KAMU
-    fetch("http://localhost/deskflow_new/backend/api/api_riwayat.php", {
+    fetch("http://localhost/deskflow/backend/api/api_riwayat.php", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id_user: userData.id }),

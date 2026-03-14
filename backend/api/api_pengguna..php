@@ -18,16 +18,19 @@ require_once '../config/koneksi.php';
 $sql = "SELECT id, nama_lengkap, email, role, kelas FROM users ORDER BY id DESC";
 $result = $conn->query($sql);
 
+
 if (!$result) {
     // Jika query gagal, kirimkan pesan error
     echo json_encode([
-        "status" => "error", 
-        "message" => "Gagal mengambil data: " . $conn->error
+        "status" => "error",
+        "message" => "Gagal mengambil data: " . ($conn instanceof mysqli ? $conn->error : "Unknown error")
     ]);
     exit;
 }
 
+
 $data_user = [];
+/** @var mysqli_result $result */
 if ($result->num_rows > 0) {
     while ($row = $result->fetch_assoc()) {
         $data_user[] = [
@@ -45,5 +48,5 @@ echo json_encode([
     "status" => "sukses",
     "pengguna" => $data_user
 ]);
-
+/** @var mysqli $conn */ //
 $conn->close();

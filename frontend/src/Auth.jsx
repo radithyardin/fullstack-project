@@ -43,8 +43,8 @@ export default function Auth({ onLoginSuccess }) {
 
     // Tentukan URL API berdasarkan tab aktif
     const url = isLogin
-      ? "http://localhost/deskflow_new/backend/api/api_login.php"
-      : "http://localhost/deskflow_new/backend/api/api_register.php";
+      ? "http://localhost/deskflow/backend/api/api_login.php"
+      : "http://localhost/deskflow/backend/api/api_register.php";
 
     try {
       const response = await fetch(url, {

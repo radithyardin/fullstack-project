@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    // ... konfigurasi lainnya ...
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src/**/*"]
+}

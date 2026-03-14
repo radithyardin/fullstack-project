@@ -9,6 +9,7 @@ if (!$data) {
     echo json_encode(["status" => "error", "message" => "Data tidak valid"]);
     exit();
 }
+/** @var mysqli $conn */ //
 
 $nama     = $conn->real_escape_string($data['nama']);
 $email    = $conn->real_escape_string($data['email']);

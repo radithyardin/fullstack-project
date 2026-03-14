@@ -11,7 +11,9 @@ if ($id_user > 0) {
     $query = "SELECT COUNT(*) as unread_count FROM notifikasi WHERE id_user = ? AND is_read = 0";
     $stmt = $conn->prepare($query);
     
+    
     if ($stmt) {
+        /** @var mysqli_stmt $stmt */ //
         $stmt->bind_param("i", $id_user);
         $stmt->execute();
         $result = $stmt->get_result();
@@ -25,5 +27,6 @@ if ($id_user > 0) {
 } else {
     echo json_encode(["success" => false, "message" => "ID User tidak valid"]);
 }
+/** @var mysqli $conn */ //
 $conn->close();
 ?>  
